@@ -1,0 +1,54 @@
+@startuml UseCase_Nutria_Colorido
+left to right direction
+skinparam actorStyle awesome
+
+skinparam usecase {
+    BackgroundColor #F0F8FF
+    BorderColor #2F6CD6
+    FontColor #1A2A4F
+}
+skinparam rectangle {
+    BackgroundColor #EEF5FF
+    BorderColor #2F6CD6
+    FontColor #1A2A4F
+}
+skinparam actor {
+    BackgroundColor #FFFFFF
+    BorderColor #333333
+    FontColor #111111
+}
+skinparam ArrowColor #444444
+
+actor "Usuário" as User #C9F7C5
+actor "Admin" as Admin #FFE6A6
+actor "Influencer" as Influencer #FFD1F0
+actor "Serviços Externos\n(Stripe, OpenAI, Google)" as External #C8D9FF
+
+rectangle "Sistema Nutria" as System #E8F0FF {
+
+  usecase "UC-01:\nAutenticação" as UC01 #D7E7FF
+  usecase "UC-02:\nGerenciar Refeições" as UC02 #D7FFE2
+  usecase "UC-03:\nGerar/Atualizar Perfil\nNutricional" as UC03 #FFF4D6
+  usecase "UC-04:\nSubscrição e Pagamentos" as UC04 #FFE0E0
+  usecase "UC-05:\nHistórico Diário" as UC05 #FFEBC8
+  usecase "UC-06:\nGerenciar Influenciadores" as UC06 #FCD6FF
+  usecase "UC-07:\nAnálise de Imagem" as UC07 #E3D8FF
+}
+
+User --> UC01
+User --> UC02
+User --> UC03
+User --> UC04
+User --> UC05
+User --> UC07
+
+Admin --> UC01
+Admin --> UC06
+
+Influencer --> UC01
+
+External --> UC04 : Stripe
+External --> UC07 : OpenAI
+External --> UC01 : Google OAuth
+
+@enduml

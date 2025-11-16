@@ -1,0 +1,37 @@
+@startuml UC03_Perfil_Colorido
+
+skinparam participant {
+    BackgroundColor #FFF4D1
+    BorderColor #E1A500
+}
+skinparam actor {
+    BackgroundColor #FFFFFF
+    BorderColor #333333
+}
+skinparam ArrowColor #444444
+
+actor Usuario
+participant Frontend
+participant Backend
+participant OpenAI
+participant DB
+
+Usuario -> Frontend: envia dados pessoais
+Frontend -> Backend: POST /nutritional-profile
+
+Backend -> Backend: calcular TMB
+Backend -> Backend: calcular calorias
+Backend -> Backend: calcular macros
+
+alt usuário pediu IA
+    Backend -> OpenAI: gerar sugestões
+    OpenAI --> Backend: sugestões
+    Backend -> Backend: ajustar cálculos
+end
+
+Backend -> DB: upsert perfil
+DB --> Backend: perfil salvo
+Backend --> Frontend: 200 perfil
+Frontend -> Usuario: exibir metas
+
+@enduml

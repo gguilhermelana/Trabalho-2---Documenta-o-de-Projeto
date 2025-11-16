@@ -1,0 +1,33 @@
+@startuml UC01_Login_Colorido
+
+skinparam participant {
+    BackgroundColor #E8F1FF
+    BorderColor #2F6CD6
+}
+skinparam actor {
+    BackgroundColor #FFFFFF
+    BorderColor #333333
+}
+skinparam ArrowColor #444444
+
+actor Usuario
+participant Frontend
+participant Backend
+participant DB as "PostgreSQL"
+
+Usuario -> Frontend: email + senha
+Frontend -> Backend: POST /auth/login
+Backend -> DB: buscar usuário por email
+DB --> Backend: registro do usuário
+Backend -> Backend: validar hash da senha
+
+alt senha válida
+    Backend -> Backend: gerar JWT
+    Backend --> Frontend: 200 {token, user}
+    Frontend -> Usuario: direciona ao dashboard
+else senha inválida
+    Backend --> Frontend: 401 erro
+    Frontend -> Usuario: exibe erro
+end
+
+@enduml

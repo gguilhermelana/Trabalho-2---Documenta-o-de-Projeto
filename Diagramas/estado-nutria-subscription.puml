@@ -1,0 +1,14 @@
+@startuml State_Subscription
+
+[*] --> SemPlano
+
+SemPlano --> Ativa : pagamento aprovado
+Ativa --> Cancelada : cancelamento usuário
+Ativa --> Inadimplente : falha cobrança
+
+Inadimplente --> Ativa : pagamento regularizado
+Inadimplente --> Cancelada : expirada
+
+Cancelada --> SemPlano : reativar
+
+@enduml

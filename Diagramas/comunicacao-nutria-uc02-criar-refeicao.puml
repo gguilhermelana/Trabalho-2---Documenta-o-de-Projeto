@@ -1,0 +1,18 @@
+@startuml Communication_UC02
+
+object ":Usuário" as User
+object ":Frontend" as Frontend
+object ":MealController" as Controller
+object ":MealService" as Service
+object ":Database" as DB
+
+User -> Frontend: criarRefeição()
+Frontend -> Controller: POST /meals
+Controller -> Service: createMeal()
+Service -> DB: insert()
+DB --> Service: created
+Service --> Controller: meal
+Controller --> Frontend: 201 Created
+Frontend --> User: refeição criada
+
+@enduml

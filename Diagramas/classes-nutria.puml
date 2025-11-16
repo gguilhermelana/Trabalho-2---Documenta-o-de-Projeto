@@ -1,0 +1,112 @@
+@startuml NutriaClasses
+skinparam classAttributeIconSize 0
+skinparam ArrowColor #444444
+
+class User #C9E9FF {
+  - id: UUID
+  - email: String
+  - name: String
+  - passwordHash: String
+  - googleId: String
+  - plan: String
+  - stripeCustomerId: String
+  - createdAt: DateTime
+}
+
+class NutritionalProfile #D4FFD4 {
+  - id: UUID
+  - userId: UUID
+  - age: String
+  - weight: String
+  - height: String
+  - gender: String
+  - activityLevel: String
+  - goal: String
+  - restrictions: String[]
+  - bmr: Decimal
+  - dailyCalories: Decimal
+  - protein: Decimal
+  - carbs: Decimal
+  - fat: Decimal
+}
+
+class Meal #FFF1C6 {
+  - id: UUID
+  - userId: UUID
+  - name: String
+  - description: String
+  - calories: Decimal
+  - protein: Decimal
+  - carbs: Decimal
+  - fat: Decimal
+  - ingredients: String[]
+  - instructions: String[]
+  - categories: String[]
+  - image: String
+  - time: String
+  - servings: Decimal
+  - createdAt: DateTime
+  - difficulty: String
+  - type: String
+  - variations: Json
+}
+
+class DailyHistory #FFE6E6 {
+  - id: UUID
+  - userId: UUID
+  - date: Date
+  - calories: Decimal
+  - protein: Decimal
+  - carbs: Decimal
+  - fat: Decimal
+}
+
+class DailyHistoryMeal #F0F0F0 {
+  - dailyHistoryId: UUID
+  - mealId: UUID
+}
+
+class Subscription #E1D4FF {
+  - id: UUID
+  - userId: UUID
+  - stripeSubscriptionId: String
+  - planType: String
+  - status: String
+  - currentPeriodStart: DateTime
+  - currentPeriodEnd: DateTime
+  - createdAt: DateTime
+}
+
+class Influencer #FFE0F3 {
+  - id: UUID
+  - name: String
+  - email: String
+  - code: String
+  - discountPercent: Int
+  - isActive: Boolean
+  - createdAt: DateTime
+}
+
+class Referral #F6DFFF {
+  - id: UUID
+  - influencerId: UUID
+  - userId: UUID
+  - planType: String
+  - amount: Decimal
+  - status: String
+  - createdAt: DateTime
+  - confirmedAt: DateTime
+}
+
+User "1" -- "0..1" NutritionalProfile
+User "1" -- "*" Meal
+User "1" -- "*" DailyHistory
+User "1" -- "*" Subscription
+User "1" -- "*" Referral
+
+Meal "1" -- "*" DailyHistoryMeal
+DailyHistory "1" -- "*" DailyHistoryMeal
+
+Influencer "1" -- "*" Referral
+
+@enduml

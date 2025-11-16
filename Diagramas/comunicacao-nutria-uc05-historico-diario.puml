@@ -1,0 +1,22 @@
+@startuml Communication_UC05_NoCalcular
+
+object ":Usuário" as User
+object ":Frontend" as Frontend
+object ":DailyHistoryController" as Controller
+object ":DailyHistoryService" as Service
+object ":Database" as DB
+
+User -> Frontend: adicionarRefeição()
+Frontend -> Controller: POST /daily-history
+Controller -> Service: adicionarRefeicao()
+Service -> DB: findDailyHistory()
+DB --> Service: dailyHistory|null
+Service -> DB: createHistoryMeal()
+Service -> DB: getMealsForDay()
+DB --> Service: meals[]
+Service -> DB: updateTotals()
+Service --> Controller: dailySummary
+Controller --> Frontend: 200 OK
+Frontend --> User: exibirResumo()
+
+@enduml

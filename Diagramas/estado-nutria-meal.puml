@@ -1,0 +1,8 @@
+@startuml State_Meal
+
+[*] --> Rascunho
+Rascunho --> Publicada : salvar & validar
+Publicada --> Arquivada : arquivar
+Arquivada --> Publicada : restaurar
+
+@enduml

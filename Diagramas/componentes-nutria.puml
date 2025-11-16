@@ -1,0 +1,49 @@
+@startuml ComponentsColoredRight
+skinparam componentStyle rectangle
+skinparam rectangle {
+  BackgroundColor #FDFDFD
+  BorderColor #555555
+}
+skinparam package {
+  BackgroundColor #F5F5F5
+  BorderColor #333333
+}
+skinparam database {
+  BackgroundColor #F0F8FF
+  BorderColor #1A4D8F
+}
+skinparam ArrowColor #444444
+
+left to right direction
+
+package "Frontend (React SPA)" #F0FFF0 {
+    component "React SPA UI" as SPA #C9F7C5
+    component "State Management" as STATE #B2F0AC
+    component "HTTP Client (Axios)" as HTTP #9EEA96
+}
+
+package "Backend API (Node + Express)" #FFF5E6 {
+    component "Express Server" as API #FFD8A8
+    component "Auth Middleware" as AUTH #FFC085
+    component "Controllers" as CTRL #FFB266
+    component "Services" as SRV #FFA64D
+    component "Prisma Client" as PRISMA #FF9933
+}
+
+package "Infraestrutura" #E8F1FF {
+    database "PostgreSQL" as DB #A8C9FF
+    component "Stripe API" as STRIPE #A7E1FF
+    component "OpenAI API" as OPENAI #D0C7FF
+}
+
+SPA --> HTTP
+HTTP --> API : HTTPS
+API --> AUTH
+AUTH --> CTRL
+CTRL --> SRV
+SRV --> PRISMA
+PRISMA --> DB
+SRV --> STRIPE
+SRV --> OPENAI
+
+@enduml

@@ -1,0 +1,47 @@
+@startuml UC04_Subscription_Colorido
+
+skinparam participant {
+    BackgroundColor #FFE6E6
+    BorderColor #D14B4B
+}
+skinparam actor {
+    BackgroundColor #FFFFFF
+    BorderColor #333333
+}
+skinparam ArrowColor #444444
+
+actor Usuario
+participant Frontend
+participant Backend
+participant Stripe
+participant DB
+
+Usuario -> Frontend: escolhe plano
+Frontend -> Backend: POST /subscriptions/create
+Backend -> Backend: validar JWT
+
+Backend -> DB: buscar usuário
+DB --> Backend: user
+
+alt não tem stripeCustomerId
+    Backend -> Stripe: criar customer
+    Stripe --> Backend: customerId
+    Backend -> DB: salvar customerId
+end
+
+Backend -> Stripe: criar checkout session
+Stripe --> Backend: session URL
+Backend --> Frontend: enviar URL
+Frontend -> Usuario: redirecionar ao Stripe
+
+Stripe -> Backend: webhook pagamento OK
+Backend -> DB: salvar assinatura
+Backend -> DB: atualizar plano
+
+Frontend -> Backend: GET /subscriptions/status
+Backend -> DB: buscar assinatura
+DB --> Backend: active
+Backend --> Frontend: status
+Frontend -> Usuario: assinatura ativa
+
+@enduml

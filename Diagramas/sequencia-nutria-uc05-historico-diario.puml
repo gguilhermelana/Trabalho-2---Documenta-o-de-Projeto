@@ -1,0 +1,42 @@
+@startuml UC05_Historico_Colorido
+
+skinparam participant {
+    BackgroundColor #FFF0F0
+    BorderColor #CC5B5B
+}
+skinparam actor {
+    BackgroundColor #FFFFFF
+    BorderColor #333333
+}
+skinparam ArrowColor #444444
+
+actor Usuario
+participant Frontend
+participant Backend
+participant DB
+
+Usuario -> Frontend: adicionar refeição ao dia
+Frontend -> Backend: POST /daily-history
+Backend -> Backend: validar JWT
+
+Backend -> DB: buscar histórico do dia
+DB --> Backend: histórico ou null
+
+alt não existe histórico
+    Backend -> DB: criar histórico
+    DB --> Backend: criado
+end
+
+Backend -> DB: inserir refeição no histórico
+DB --> Backend: ok
+
+Backend -> DB: buscar refeições do dia
+DB --> Backend: meals[]
+
+Backend -> DB: atualizar totais
+DB --> Backend: ok
+
+Backend --> Frontend: dailySummary
+Frontend -> Usuario: exibir resumo
+
+@enduml

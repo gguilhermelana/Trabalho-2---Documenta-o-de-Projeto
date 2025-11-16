@@ -1,0 +1,44 @@
+@startuml DeploymentColored
+skinparam node {
+  BackgroundColor #F5F5F5
+  BorderColor #444444
+}
+skinparam component {
+  BackgroundColor #FFFFFF
+  BorderColor #666666
+}
+skinparam database {
+  BackgroundColor #E6F2FF
+  BorderColor #1A4D8F
+}
+skinparam cloud {
+  BackgroundColor #F0F8FF
+  BorderColor #2F6CD6
+}
+skinparam ArrowColor #444444
+
+node "Usuário (Browser)" {
+    component "React SPA\n(Vercel/Netlify + CDN)" as FRONT #C9F7C5
+}
+
+node "Backend (Docker)" {
+    component "Express API" as API #FFD8A8
+    component "Services" as SRV #FFC085
+    component "Controllers" as CTRL #FFB266
+    component "Auth Middleware" as AUTH #FFA64D
+    component "Prisma Client" as PRISMA #FF9933
+}
+
+node "PostgreSQL\n(Gerenciado)" as DB #E6F2FF
+
+cloud "Stripe API" as STRIPE #A7E1FF
+cloud "OpenAI API" as OPENAI #D0C7FF
+cloud "AWS S3 / Azure Blob" as STORAGE #C8D9FF
+
+FRONT --> API
+API --> DB
+API --> STRIPE
+API --> OPENAI
+API --> STORAGE
+
+@enduml

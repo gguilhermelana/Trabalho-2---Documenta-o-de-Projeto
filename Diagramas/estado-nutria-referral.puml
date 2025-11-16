@@ -1,0 +1,8 @@
+@startuml State_Referral
+
+[*] --> Pendente
+Pendente --> Confirmado : pagamento aprovado
+Pendente --> Expirado : tempo limite
+Confirmado --> Pago : transferência realizada
+
+@enduml

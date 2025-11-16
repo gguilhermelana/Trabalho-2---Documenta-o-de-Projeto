@@ -1,0 +1,25 @@
+@startuml Communication_UC01
+
+object ":Usuário" as User
+object ":Frontend" as Frontend
+object ":AuthController" as Controller
+object ":AuthService" as Service
+object ":Database" as DB
+
+User -> Frontend: login()
+Frontend -> Controller: POST /auth/login
+Controller -> Service: autenticar()
+Service -> DB: findUserByEmail()
+DB --> Service: user
+
+alt senha válida
+    Service -> Service: gerarJWT()
+    Service --> Controller: token
+    Controller --> Frontend: 200 OK
+else inválida
+    Controller --> Frontend: 401 erro
+end
+
+Frontend --> User: resposta
+
+@enduml

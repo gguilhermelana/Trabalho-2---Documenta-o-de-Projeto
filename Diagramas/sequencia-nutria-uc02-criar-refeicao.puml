@@ -1,0 +1,27 @@
+@startuml UC02_CriarRefeicao_Colorido
+
+skinparam participant {
+    BackgroundColor #E9FFE9
+    BorderColor #4CAF50
+}
+skinparam actor {
+    BackgroundColor #FFFFFF
+    BorderColor #333333
+}
+skinparam ArrowColor #444444
+
+actor Usuario
+participant Frontend
+participant Backend
+participant DB
+
+Usuario -> Frontend: preencher dados da refeição
+Frontend -> Backend: POST /meals
+Backend -> Backend: validar JWT
+Backend -> Backend: validar dados
+Backend -> DB: INSERT meal
+DB --> Backend: meal criado
+Backend --> Frontend: 201 Created
+Frontend -> Usuario: refeição criada
+
+@enduml
