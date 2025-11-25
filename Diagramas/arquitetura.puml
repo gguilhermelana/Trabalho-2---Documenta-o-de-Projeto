@@ -1,0 +1,64 @@
+@startuml ArquiteturaDeCodigo
+skinparam rectangle<<behavior>> {
+    roundCorner 25
+}
+sprite $bProcess jar:archimate/business-process
+sprite $aService jar:archimate/application-service
+sprite $aComponent jar:archimate/application-component
+
+' =============================
+' CAMADA DE PROCESSOS (Fluxo principal)
+' =============================
+
+rectangle "Receber\nRequisição" as ProcController <<$bProcess>><<behavior>> #Business
+rectangle "Validar\nEntrada / DTOs" as ProcValidation <<$bProcess>><<behavior>> #Business
+rectangle "Executar Caso\nde Uso / Regra" as ProcService <<$bProcess>><<behavior>> #Business
+rectangle "Acessar\nRepositório" as ProcRepository <<$bProcess>><<behavior>> #Business
+rectangle "Persistir\nDados" as ProcDB <<$bProcess>><<behavior>> #Business
+rectangle "Integrar\nServiços Externos" as ProcInfra <<$bProcess>><<behavior>> #Business
+
+ProcController *-down- ProcValidation
+ProcController *-down- ProcService
+ProcService *-down- ProcRepository
+ProcRepository *-down- ProcDB
+ProcService *-right-> ProcInfra
+
+ProcValidation -right-> ProcService
+ProcService -right-> ProcRepository
+ProcDB -right-> ProcInfra
+
+' =============================
+' CAMADA DE SERVIÇOS (application-service)
+' =============================
+
+rectangle "Controller\nLayer" as SController <<$aService>><<behavior>> #Application
+rectangle "Validation\nLayer" as SValidation <<$aService>><<behavior>> #Application
+rectangle "Services /\nUse Cases" as SServices <<$aService>><<behavior>> #Application
+rectangle "Repository\nLayer" as SRepository <<$aService>><<behavior>> #Application
+rectangle "Models /\nEntities" as SModels <<$aService>><<behavior>> #Application
+
+SController -up-> ProcController
+SValidation -up-> ProcValidation
+SServices -up-> ProcService
+SRepository -up-> ProcRepository
+SModels -up-> ProcDB
+
+' =============================
+' CAMADA DE COMPONENTES (application-component)
+' =============================
+
+rectangle "HTTP Server /\nAPI Gateway" as CHTTP <<$aComponent>> #Application
+rectangle "DTO Parsers /\nValidators" as CDTO <<$aComponent>> #Application
+rectangle "Service\nHandlers" as CUC <<$aComponent>> #Application
+rectangle "ORM /\nDAO" as CDAO <<$aComponent>> #Application
+rectangle "PostgreSQL" as CDB <<$aComponent>> #Application
+rectangle "Infra (S3,\nOAuth, Stripe)" as CInfra <<$aComponent>> #Application
+
+CHTTP .up.|> SController
+CDTO .up.|> SValidation
+CUC .up.|> SServices
+CDAO .up.|> SRepository
+CDB .up.|> SModels
+CInfra .up.|> SServices
+
+@enduml
